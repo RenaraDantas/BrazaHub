@@ -334,7 +334,7 @@ function FormularioPerfil({ usuarioId }: { usuarioId: string }) {
             style={styles.back}
           >
             <Feather name="arrow-left" size={20} color="#17463B" />
-            <Text style={styles.backText}>Voltar ao perfil</Text>
+            <Text style={styles.backText}>Voltar</Text>
           </Pressable>
           <View style={styles.imageContainer}>
             <View style={styles.logoFrame}>
@@ -431,7 +431,7 @@ function FormularioPerfil({ usuarioId }: { usuarioId: string }) {
                 <View pointerEvents="none" importantForAccessibility="no-hide-descendants">
                   <Input
                     icon="tool"
-                    placeholder="Escolha sua área de atuação"
+                    placeholder="Área de atuação"
                     value={areaDeAtuacao}
                     editable={false}
                     style={styles.categoriaTexto}
@@ -520,7 +520,7 @@ function FormularioPerfil({ usuarioId }: { usuarioId: string }) {
                   style={styles.iconeTituloGaleria}
                 />
                 <Text style={[styles.uploadText, styles.textoTituloGaleria]}>
-                  Galeria de trabalhos (opcional)
+                  Galeria de trabalhos
                 </Text>
               </View>
 

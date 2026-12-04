@@ -92,23 +92,6 @@ export default function LoginProfissional() {
     }
   }
 
-  async function sair() {
-    if (!supabase || operacaoEmAndamento.current) return;
-    operacaoEmAndamento.current = true;
-    setProcessando(true);
-    setErro("");
-
-    try {
-      const { error } = await supabase.auth.signOut({ scope: "local" });
-      if (error) setErro("Não foi possível encerrar a sessão. Tente novamente.");
-    } catch {
-      setErro("Não foi possível encerrar a sessão. Verifique a conexão.");
-    } finally {
-      operacaoEmAndamento.current = false;
-      setProcessando(false);
-    }
-  }
-
   return (
     <SafeAreaView style={styles.screen}>
       <StatusBar style="dark" />

@@ -1,56 +1,72 @@
-# Welcome to your Expo app 👋
+# BrazaHub
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+O BrazaHub é um aplicativo móvel que ajuda brasileiros e portugueses no Reino Unido a encontrar profissionais e serviços perto de onde vivem. A consulta ao catálogo é aberta. Profissionais criam uma conta para anunciar seus serviços, publicar fotos de trabalhos e escolher quais dados de contato desejam compartilhar.
 
-## Get started
+O projeto integra uma atividade extensionista de Engenharia de Software.
 
-1. Install dependencies
+[Documentação técnica do BrazaHub](docs/DOCUMENTACAO_BRAZAHUB.md)
+
+## Funcionalidades
+
+| Visitante | Profissional |
+| --- | --- |
+| Consultar o catálogo sem criar conta | Criar conta com e-mail e senha e gerenciar o anúncio |
+| Buscar por cidade, região ou categoria | Adicionar logo e até 12 fotos de trabalhos |
+| Abrir o perfil público, ler a descrição e ampliar fotos | Escolher a visibilidade do telefone, e-mail e endereço |
+| Usar os contatos publicados e abrir a localização no Google Maps | Acompanhar o total de instalações que visitaram o perfil |
+
+A região é inferida a partir da cidade e dos dados de localização do anúncio. O formulário de cadastro pede a cidade e o código postal. A pesquisa por região fica na tela **Buscar serviços**.
+
+## Tecnologias
+
+React Native, React e TypeScript, com Expo SDK 58 e Expo Router. O Supabase fornece autenticação, banco PostgreSQL e armazenamento de imagens. O AsyncStorage guarda dados locais da instalação. O EAS Build gera a versão Android instalável.
+
+## Executar localmente
+
+1. Clone o repositório e instale as dependências.
 
    ```bash
-   npm install
+   git clone https://github.com/RenaraDantas/BrazaHub.git
+   cd BrazaHub
+   npm ci
    ```
 
-2. Start the app
+2. Crie um arquivo `.env` na raiz e substitua os valores de exemplo pela URL e pela chave **publicável** de um projeto Supabase configurado para o BrazaHub.
+
+   ```dotenv
+   EXPO_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_SUBSTITUA
+   ```
+
+   Mantenha o `.env` fora do Git. O prefixo `EXPO_PUBLIC_` torna o valor acessível no aplicativo compilado. Use a chave publicável no app e reserve as chaves administrativas para serviços de backend.
+
+3. Inicie o Expo e abra o aplicativo no ambiente Android de desenvolvimento.
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+As migrações em `supabase/migrations/` são incrementais e dependem da estrutura inicial do projeto Supabase. Para conectar um ambiente novo, consulte a seção [Banco de dados](docs/DOCUMENTACAO_BRAZAHUB.md#banco-de-dados).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Gerar o APK
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Use um perfil EAS com ambiente `preview` e saída APK. Cadastre nesse ambiente as duas variáveis públicas do Supabase antes de gerar o instalador. O [guia de build](docs/DOCUMENTACAO_BRAZAHUB.md#build-android) traz o exemplo de configuração.
 
 ```bash
-npm run reset-project
+npx eas-cli@latest build --platform android --profile preview
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Quando o build terminar, o EAS disponibiliza o instalador na página do projeto. [Builds do BrazaHub no Expo](https://expo.dev/accounts/renara/projects/brazaHub)
 
-### Other setup steps
+## Estrutura do repositório
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Pasta | Conteúdo |
+| --- | --- |
+| [src/app](src/app) | Telas e rotas |
+| [src/components](src/components) | Componentes de interface, catálogo e visualizador de imagens |
+| [src/services](src/services) | Conexão com o Supabase, mídia e contagem de visitas |
+| [src/utils](src/utils) | Filtros regionais e conteúdo do aviso de privacidade |
+| [supabase/migrations](supabase/migrations) | Evolução da galeria, visibilidade e visitas |
+| [supabase/email](supabase/email) | Modelos de e-mail para cadastro e recuperação de senha |
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+O arquivo [LICENSE](LICENSE) acompanha o repositório.

@@ -126,7 +126,7 @@ export function BoasVindasBrazaHub({ children }: { children: ReactNode }) {
               />
               <View style={styles.traco} />
               <Text accessibilityRole="header" style={styles.slogan}>
-                O talento brasileiro mora perto.
+                O talento que procura está perto de você.
               </Text>
             </Animated.View>
           </SafeAreaView>

@@ -73,7 +73,7 @@ function TelaInicial() {
               Encontre serviços que precisa perto de você
             </Text>
             <Text style={styles.subtitle}>
-              Profissionais da comunidade com língua portuguesa.
+              Profissionais da comunidade de língua portuguesa.
             </Text>
           </View>
 

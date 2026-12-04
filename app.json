@@ -8,13 +8,13 @@
     "scheme": "brazahub",
     "userInterfaceStyle": "automatic",
     "ios": {},
-    
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FFF8ED",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.renara.brazaHub"
     },
     "web": {
       "output": "server",
@@ -35,6 +35,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "e226b484-0b62-4273-83d6-87efffea24c1"
+      }
     }
   }
 }
