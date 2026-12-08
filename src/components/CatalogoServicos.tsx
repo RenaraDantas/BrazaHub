@@ -1,3 +1,4 @@
+import { listarBloqueados } from "../services/moderacaoCatalogo";
 import { Feather } from "@expo/vector-icons";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -44,6 +45,7 @@ export default function CatalogoServicos({ mostrarAcoesProfissionais = false }: 
 
   const [filtros, setFiltros] = useState<FiltrosCatalogo>({ area, regiao });
   const [prestadores, setPrestadores] = useState<PrestadorPublico[]>([]);
+  const [bloqueados, setBloqueados] = useState(() => new Set<string>());
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
   const [revisao, setRevisao] = useState(0);
@@ -65,6 +67,9 @@ export default function CatalogoServicos({ mostrarAcoesProfissionais = false }: 
       setCarregando(true);
       setErro(false);
       try {
+        const bloqueios = await listarBloqueados();
+        if (!ativo) return;
+        setBloqueados(new Set(bloqueios.map(({ id }) => id)));
         const registros: PrestadorPublico[] = [];
         let inicio = 0;
         while (ativo) {
@@ -95,7 +100,7 @@ export default function CatalogoServicos({ mostrarAcoesProfissionais = false }: 
     return () => { ativo = false; };
   }, [revisao]));
 
-  const naRegiao = prestadores.filter((anuncio) => correspondeRegiao(filtros.regiao, anuncio));
+  const naRegiao = prestadores.filter((anuncio) => !bloqueados.has(anuncio.id) && correspondeRegiao(filtros.regiao, anuncio));
   const sugestoesRegiao = sugerirRegioes(filtros.regiao).slice(0, 4);
   const porId = new Map(naRegiao.map((anuncio) => [anuncio.id, anuncio]));
   const resultados = filtrarPrestadores(naRegiao, { area: filtros.area, regiao: "" }).flatMap(({ id }) => {
@@ -228,6 +233,9 @@ export default function CatalogoServicos({ mostrarAcoesProfissionais = false }: 
               </View>
             )}
 
+            <Pressable accessibilityRole="link" onPress={() => router.push("/profissionaisBloqueados")} style={styles.login}>
+              <Text style={styles.link}>Profissionais bloqueados</Text>
+            </Pressable>
             <Text accessibilityRole="header" style={styles.resultsTitle}>Resultados</Text>
             {erro && (
               <Text accessibilityLiveRegion="polite" style={styles.notice}>

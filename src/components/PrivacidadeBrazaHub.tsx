@@ -1,3 +1,4 @@
+import { regrasPublicacao } from "../services/moderacaoCatalogo";
 import { Feather } from "@expo/vector-icons";
 import { useState } from "react";
 import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -9,12 +10,12 @@ const creme = "#FFF8ED";
 const texto = "#263630";
 const borda = "#E2D6C4";
 export const VERSAO_AVISO_PRIVACIDADE = "2026-12-02.v3";
-const responsavel = { nome: "Reanara Dantas", email: "rehhdantas@gmail.com" };
+const responsavel = { nome: "Renara Dantas", email: "rehh.dev@gmail.com" };
 
 const secoes = [
   {
     titulo: "1. Quem é responsável pelos dados",
-    texto: "A empresa BrazaHub é a responsável pelo tratamento dos dados pessoais no app BrazaHub. Para dúvidas ou pedidos sobre seus dados, escreva para admin@brazahub.uk.",
+    texto: `${responsavel.nome} é responsável pelo tratamento dos dados pessoais no BrazaHub. Para dúvidas ou pedidos sobre seus dados, escreva para ${responsavel.email}.`,
   },
   {
     titulo: "2. Quais dados usamos e para quê",
@@ -47,7 +48,11 @@ const secoes = [
     link: { rotulo: "Apresentar uma reclamação ao ICO", url: "https://ico.org.uk/make-a-complaint/" },
   },
   {
-    titulo: "9. Decisões automatizadas e confirmação",
+    titulo: "9. Denúncias e bloqueios",
+    texto: "Para analisar uma denúncia, guardamos o anúncio, a foto quando indicada, o motivo e a data. Usamos uma chave temporária derivada da conexão para reduzir envios repetidos. Sua lista de profissionais bloqueados fica neste aparelho.",
+  },
+  {
+    titulo: "10. Decisões automatizadas e confirmação",
     texto: "O BrazaHub não usa decisões tomadas apenas por meios automatizados com efeitos jurídicos ou impacto semelhante nesta versão. O botão de confirmação registra que você leu o aviso e quer criar a conta. A permissão para usar a localização é solicitada separadamente.",
   },
 ];
@@ -72,9 +77,10 @@ export function PrivacidadeBrazaHub() {
   );
 }
 
-export function JanelaPrivacidadeBrazaHub({ fechar, confirmar }: {
+export function JanelaPrivacidadeBrazaHub({ fechar, confirmar, somenteRegras = false }: {
   fechar: () => void;
   confirmar?: () => void;
+  somenteRegras?: boolean;
 }) {
   return (
     <Modal visible animationType="slide" onRequestClose={fechar}>
@@ -90,33 +96,43 @@ export function JanelaPrivacidadeBrazaHub({ fechar, confirmar }: {
         )}
 
         <ScrollView style={styles.rolagem} contentContainerStyle={styles.conteudo}>
-          <Text accessibilityRole="header" style={styles.titulo}>Aviso de privacidade</Text>
-          <Text style={styles.paragrafo}>BrazaHub · 2 de dezembro de 2026 · versão 3</Text>
-          <Pressable accessibilityRole="link" onPress={() => abrirLink(`mailto:${responsavel.email}`)}>
-            <Text style={styles.link}>{responsavel.nome} · {responsavel.email}</Text>
-          </Pressable>
+          <Text accessibilityRole="header" style={styles.titulo}>{somenteRegras ? "Regras de publicação" : "Aviso de privacidade"}</Text>
+          {!somenteRegras && (
+            <>
+              <Text style={styles.paragrafo}>BrazaHub · 2 de dezembro de 2026 · versão 3</Text>
+              <Pressable accessibilityRole="link" onPress={() => abrirLink(`mailto:${responsavel.email}`)}>
+                <Text style={styles.link}>{responsavel.nome} · {responsavel.email}</Text>
+              </Pressable>
 
-          {confirmar && (
-            <Text style={styles.destaque}>
-              Assim que sua conta for ativada, seu anúncio será publicado. Clientes poderão ver e usar o telefone e o e-mail informados para entrar em contato.
-            </Text>
-          )}
-
-          {secoes.map(({ titulo, texto, link }) => (
-            <View key={titulo} style={styles.secao}>
-              <Text accessibilityRole="header" style={styles.subtitulo}>{titulo}</Text>
-              <Text style={styles.paragrafo}>{texto}</Text>
-              {link && (
-                <Pressable accessibilityRole="link" onPress={() => abrirLink(link.url)}>
-                  <Text style={styles.link}>{link.rotulo}</Text>
-                </Pressable>
+              {confirmar && (
+                <Text style={styles.destaque}>
+                  Assim que sua conta for ativada, seu anúncio será publicado. Clientes poderão ver e usar o telefone e o e-mail informados para entrar em contato.
+                </Text>
               )}
+
+              {secoes.map(({ titulo, texto, link }) => (
+                <View key={titulo} style={styles.secao}>
+                  <Text accessibilityRole="header" style={styles.subtitulo}>{titulo}</Text>
+                  <Text style={styles.paragrafo}>{texto}</Text>
+                  {link && (
+                    <Pressable accessibilityRole="link" onPress={() => abrirLink(link.url)}>
+                      <Text style={styles.link}>{link.rotulo}</Text>
+                    </Pressable>
+                  )}
+                </View>
+              ))}
+            </>
+          )}
+          {(confirmar || somenteRegras) && (
+            <View style={styles.secao}>
+              {!somenteRegras && <Text accessibilityRole="header" style={styles.subtitulo}>Regras de publicação</Text>}
+              <Text style={styles.paragrafo}>{regrasPublicacao}</Text>
             </View>
-          ))}
+          )}
           {confirmar && (
             <View style={styles.rodape}>
               <Pressable accessibilityRole="button" onPress={confirmar} style={styles.confirmar}>
-                <Text style={styles.textoConfirmar}>Aceitar e criar conta</Text>
+                <Text style={styles.textoConfirmar}>{somenteRegras ? "Aceitar regras" : "Aceitar regras e criar conta"}</Text>
               </Pressable>
               <Pressable accessibilityRole="button" onPress={fechar} style={styles.cancelar}>
                 <Text style={styles.textoCancelar}>Cancelar</Text>

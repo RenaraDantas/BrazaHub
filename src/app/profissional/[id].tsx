@@ -17,6 +17,8 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import DenunciaCatalogo from "../../components/DenunciaCatalogo";
+import { alterarBloqueio, listarBloqueados } from "../../services/moderacaoCatalogo";
 import LogoProfissional from "../../components/LogoProfissional";
 import { carregarMidia, type FotoSalva } from "../../services/midiaPerfil";
 import { supabase } from "../../services/supabase";
@@ -65,6 +67,8 @@ export default function PerfilProfissionalPublico() {
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [fotos, setFotos] = useState<FotoSalva[]>([]);
   const [fotoAberta, setFotoAberta] = useState<number | null>(null);
+  const [denuncia, setDenuncia] = useState<{ id: string; foto: string | null } | null>(null);
+  const [bloqueando, setBloqueando] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [carregandoFotos, setCarregandoFotos] = useState(false);
   const [erroFotos, setErroFotos] = useState(false);
@@ -91,6 +95,8 @@ export default function PerfilProfissionalPublico() {
 
       try {
         if (!cliente) throw new Error("Supabase indisponível");
+        const bloqueios = await listarBloqueados();
+        if (!ativo || bloqueios.some((item) => item.id === id)) return;
         const { data, error } = await cliente.from("catalogo_profissionais")
           .select("id,nome_empresa,area_atuacao,cidade,sobre_mim,telefone,email,endereco_publico,galeria_publica")
           .eq("id", id).maybeSingle();
@@ -126,6 +132,24 @@ export default function PerfilProfissionalPublico() {
     void carregar();
     return () => { ativo = false; };
   }, [id, revisao]));
+
+  function confirmarBloqueio() {
+    if (!perfil || bloqueando) return;
+    const profissional = { id: perfil.id, nome: perfil.nome_empresa };
+    Alert.alert("Bloquear profissional?", "Este anúncio será ocultado do catálogo neste aparelho. Você pode desbloqueá-lo em Profissionais bloqueados.", [
+      { text: "Cancelar", style: "cancel" },
+      { text: "Bloquear", style: "destructive", onPress: async () => {
+        setBloqueando(true);
+        try {
+          await alterarBloqueio(profissional, true);
+          voltar();
+        } catch {
+          Alert.alert("Não foi possível bloquear", "Tente novamente.");
+          setBloqueando(false);
+        }
+      } },
+    ]);
+  }
 
   const localizacao = perfil?.endereco_publico?.trim() || perfil?.cidade?.trim();
   const filas = Array.from({ length: Math.ceil(fotos.length / fotosPorFila) },
@@ -233,6 +257,17 @@ export default function PerfilProfissionalPublico() {
                 )}
               </View>
             )}
+            <View style={styles.caixa}>
+              <Pressable accessibilityRole="button" style={styles.contato} disabled={bloqueando}
+                onPress={() => setDenuncia({ id: perfil.id, foto: null })}>
+                <Feather name="flag" size={18} color={verde} />
+                <Text style={styles.link}>Denunciar profissional ou anúncio</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" style={styles.contato} disabled={bloqueando} onPress={confirmarBloqueio}>
+                <Feather name="slash" size={18} color={verde} />
+                <Text style={styles.link}>{bloqueando ? "Bloqueando…" : "Bloquear profissional"}</Text>
+              </Pressable>
+            </View>
           </>
         ) : (
           <View style={styles.caixa}>
@@ -248,7 +283,8 @@ export default function PerfilProfissionalPublico() {
         )}
       </ScrollView>
 
-      {fotoAberta !== null && (
+      {denuncia && <DenunciaCatalogo id={denuncia.id} foto={denuncia.foto} fechar={() => setDenuncia(null)} />}
+      {fotoAberta !== null && !denuncia && (
         <Modal visible animationType="fade" onRequestClose={() => setFotoAberta(null)}>
           <SafeAreaView style={styles.visualizador}>
             <StatusBar style="light" />
@@ -265,12 +301,19 @@ export default function PerfilProfissionalPublico() {
               getItemLayout={(_, index) => ({ length: width, offset: width * index, index })}
               showsHorizontalScrollIndicator={false}
               renderItem={({ item, index }) => (
-                <Image
-                  accessibilityLabel={`Foto ${index + 1} de ${fotos.length}`}
-                  source={{ uri: item.url }}
-                  resizeMode="contain"
-                  style={{ width, height: "100%" }}
-                />
+                <View style={{ width, flex: 1 }}>
+                  <Image accessibilityLabel={`Foto ${index + 1} de ${fotos.length}`}
+                    source={{ uri: item.url }} resizeMode="contain" style={{ width, flex: 1 }} />
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Denunciar foto ${index + 1}`}
+                    style={styles.fechar} onPress={() => {
+                      if (!perfil) return;
+                      setFotoAberta(null);
+                      setDenuncia({ id: perfil.id, foto: item.caminho });
+                    }}>
+                    <Feather name="flag" size={18} color="#FFFFFF" />
+                    <Text style={styles.fecharTexto}>Denunciar foto</Text>
+                  </Pressable>
+                </View>
               )}
             />
           </SafeAreaView>

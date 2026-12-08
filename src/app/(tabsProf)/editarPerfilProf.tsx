@@ -1,3 +1,5 @@
+import { JanelaPrivacidadeBrazaHub } from "../../components/PrivacidadeBrazaHub";
+import { versaoRegrasPublicacao } from "../../services/moderacaoCatalogo";
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
@@ -49,6 +51,8 @@ async function comPrazo<T>(operacao: Promise<T>, milissegundos: number): Promise
 
 export default function EditarPerfilProf() {
   const [usuarioId, setUsuarioId] = useState<string | null | undefined>(undefined);
+  const [aceitouRegras, setAceitouRegras] = useState(false);
+  const registrandoAceite = useRef(false);
 
   useEffect(() => {
     if (!supabase) {
@@ -57,12 +61,31 @@ export default function EditarPerfilProf() {
     }
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_evento, sessao) => {
       setUsuarioId(sessao?.user.id ?? null);
+      setAceitouRegras(sessao?.user.user_metadata.regras_publicacao_versao === versaoRegrasPublicacao);
     });
     return () => subscription.unsubscribe();
   }, []);
 
+  async function registrarAceite() {
+    if (!supabase || registrandoAceite.current) return;
+    registrandoAceite.current = true;
+    try {
+      const { error } = await supabase.auth.updateUser({ data: { regras_publicacao_versao: versaoRegrasPublicacao } });
+      if (error) throw error;
+      setAceitouRegras(true);
+    } catch {
+      Alert.alert("Não foi possível registrar o aceite", "Verifique a conexão e tente novamente.");
+    } finally {
+      registrandoAceite.current = false;
+    }
+  }
+
   if (usuarioId === null) return <Redirect href="/login" />;
   if (usuarioId === undefined) return <ActivityIndicator style={styles.carregando} color="#17463B" />;
+  if (!aceitouRegras) {
+    return <JanelaPrivacidadeBrazaHub somenteRegras confirmar={registrarAceite}
+      fechar={() => router.navigate("/(tabsProf)/perfilProf")} />;
+  }
   return <FormularioPerfil key={usuarioId} usuarioId={usuarioId} />;
 }
 

@@ -22,6 +22,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../components/button";
 import { Input } from "../components/input";
 import { supabase } from "../services/supabase";
+import { versaoRegrasPublicacao } from "../services/moderacaoCatalogo";
 import {
   JanelaPrivacidadeBrazaHub, VERSAO_AVISO_PRIVACIDADE,
 } from "../components/PrivacidadeBrazaHub";
@@ -252,6 +253,7 @@ export default function CadastroProf() {
         options: {
           data: {
             aviso_privacidade_versao: VERSAO_AVISO_PRIVACIDADE,
+            regras_publicacao_versao: versaoRegrasPublicacao,
             perfil_profissional: {
               nome: nome.trim(),
               nome_empresa: nomeEmpresa.trim(),
