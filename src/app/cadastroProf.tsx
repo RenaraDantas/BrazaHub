@@ -29,6 +29,7 @@ import { fotoDoSeletor, guardarMidiaDoCadastro, LIMITE_GALERIA, type FotoLocal }
 import VisualizadorImagem from "../components/visualizadorImagem";
 
 import { opcoesDeArea, TODAS_AS_AREAS } from "../utils/filtrosCatalogo";
+import { atendeRequisitosSenha, mensagemRequisitosSenha } from "../utils/requisitosSenha";
 
 const listaAreasAtuacao = opcoesDeArea.filter((area) => area !== TODAS_AS_AREAS);
 const mensagensCadastro: Record<string, string> = {
@@ -218,8 +219,8 @@ export default function CadastroProf() {
     if (!areaDeAtuacao) {
       return Alert.alert("Campo obrigatório", "Escolha uma área de atuação.");
     }
-    if (password.length < 6) {
-      return Alert.alert("Senha curta", "Use pelo menos 6 caracteres.");
+    if (!atendeRequisitosSenha(password)) {
+      return Alert.alert("Requisitos da senha", mensagemRequisitosSenha);
     }
     if (password !== confirmPassword) {
       return Alert.alert("Confira a senha", "As senhas não coincidem.");
@@ -551,6 +552,7 @@ export default function CadastroProf() {
             <Input icon="hash" placeholder={"Redes sociais"} onChangeText={setRedesSociais} value={redesSociais} autoCapitalize="none" />
 
             <Input icon="lock" placeholder={"Crie uma senha"} secureTextEntry onChangeText={setPassword} value={password} autoCapitalize="none" />
+            <Text style={styles.passwordHint}>{mensagemRequisitosSenha}</Text>
             <Input icon="lock" placeholder={"Confirme a senha"} secureTextEntry onChangeText={setConfirmPassword} value={confirmPassword} autoCapitalize="none" />
 
             {resultado ? (
@@ -590,6 +592,11 @@ export default function CadastroProf() {
 }
 
 const styles = StyleSheet.create({
+  passwordHint: {
+    color: "#46534D",
+    fontSize: 13,
+    lineHeight: 18,
+  },
   galleryNotice: { 
     color: "#46534D", 
     fontSize: 13, 

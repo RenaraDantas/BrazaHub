@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useRef, useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
 import { createClient } from "@supabase/supabase-js";
 import {
   Alert,
@@ -18,6 +18,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import "../services/supabase";
+import { atendeRequisitosSenha, mensagemRequisitosSenha } from "../utils/requisitosSenha";
 
 const verde = "#17463B";
 const creme = "#FFF8ED";
@@ -27,7 +28,6 @@ const branco = "#FFFFFF";
 const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const minimoCodigo = 6;
 const maximoCodigo = 10;
-const senhaMinima = 6;
 
 export default function NovaSenha() {
   const [email, setEmail] = useState("");
@@ -41,6 +41,7 @@ export default function NovaSenha() {
   const [codigoValidado, setCodigoValidado] = useState(false);
   const [operacao, setOperacao] = useState<"enviar" | "redefinir" | null>(null);
   const processando = useRef(false);
+  const rolagemRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [cliente] = useState(() => {
     const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
     const chave = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -53,6 +54,13 @@ export default function NovaSenha() {
       },
     }) : null;
   });
+
+  function mostrarCampoEmFoco() {
+    const campo = TextInput.State.currentlyFocusedInput();
+    if (campo) {
+      rolagemRef.current?.scrollResponderScrollNativeHandleToKeyboard(campo, 36, true);
+    }
+  }
 
   async function enviarCodigo() {
     if (processando.current || codigoValidado) return;
@@ -103,8 +111,8 @@ export default function NovaSenha() {
       setErro("Informe o código numérico recebido por e-mail.");
       return;
     }
-    if (novaSenha.length < senhaMinima) {
-      setErro(`Use pelo menos ${senhaMinima} caracteres na nova senha.`);
+    if (!atendeRequisitosSenha(novaSenha)) {
+      setErro(mensagemRequisitosSenha);
       return;
     }
     if (novaSenha !== confirmacao) {
@@ -168,9 +176,15 @@ export default function NovaSenha() {
       <StatusBar style="dark" />
       <KeyboardAvoidingView
         style={styles.keyboard}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.select({ ios: "padding", android: "height" })}
       >
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          ref={rolagemRef}
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          onKeyboardDidShow={mostrarCampoEmFoco}
+          onLayout={mostrarCampoEmFoco}
+        >
           <View style={styles.content}>
             <Pressable
               accessibilityRole="button"
@@ -201,6 +215,7 @@ export default function NovaSenha() {
               <Text style={styles.label}>E-mail cadastrado</Text>
               <TextInput
                 accessibilityLabel="E-mail cadastrado"
+                onFocus={mostrarCampoEmFoco}
                 autoCapitalize="none"
                 autoComplete="email"
                 autoCorrect={false}
@@ -233,6 +248,7 @@ export default function NovaSenha() {
                   <Text style={styles.label}>Código de recuperação</Text>
                   <TextInput
                     accessibilityLabel="Código de recuperação"
+                    onFocus={mostrarCampoEmFoco}
                     autoComplete="one-time-code"
                     keyboardType="number-pad"
                     editable={!operacao && !!emailSolicitado}
@@ -251,6 +267,7 @@ export default function NovaSenha() {
               <Text style={styles.label}>Nova senha</Text>
               <TextInput
                 accessibilityLabel="Nova senha"
+                onFocus={mostrarCampoEmFoco}
                 autoCapitalize="none"
                 autoComplete="new-password"
                 editable={!operacao && !!emailSolicitado}
@@ -263,9 +280,11 @@ export default function NovaSenha() {
                 style={styles.input}
                 value={novaSenha}
               />
+              <Text style={styles.passwordHint}>{mensagemRequisitosSenha}</Text>
               <Text style={styles.label}>Confirmar nova senha</Text>
               <TextInput
                 accessibilityLabel="Confirmar nova senha"
+                onFocus={mostrarCampoEmFoco}
                 autoCapitalize="none"
                 autoComplete="new-password"
                 editable={!operacao && !!emailSolicitado}
@@ -366,6 +385,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14, 
     paddingVertical: 8, 
     fontSize: 16,
+  },
+  passwordHint: {
+    color: texto,
+    fontSize: 13,
+    lineHeight: 18,
   },
   divider: { 
     height: StyleSheet.hairlineWidth, 
