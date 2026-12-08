@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Política de Privacidade do BrazaHub e instruções para solicitar a exclusão de conta e dados.">
+  <meta name="theme-color" content="#17463b">
+  <title>Política de Privacidade do BrazaHub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: clamp(20px, 5vw, 56px) 16px;
+      background: #fff8ed;
+      color: #23332d;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    main {
+      max-width: 46rem;
+      margin-inline: auto;
+      padding: clamp(20px, 5vw, 48px);
+      border: 1px solid #d5c9b9;
+      border-top: 6px solid #17463b;
+      border-radius: 20px;
+      background: #fffdf9;
+    }
+    h1, h2 { color: #17463b; line-height: 1.2; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin-block: 0.6em 0.3em; }
+    h2 { font-size: 1.24rem; margin-block: 1.5em 0.5em; }
+    p, ul { margin-block: 0.6em; }
+    a { color: #17463b; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid #17463b; outline-offset: 4px; }
+    .updated { color: #44594f; font-size: 0.92rem; }
+    .deletion {
+      margin-block: 1.4rem;
+      padding: 1rem;
+      border: 1px solid #789084;
+      border-radius: 12px;
+      background: #edf4ee;
+      scroll-margin-top: 1rem;
+    }
+    .deletion h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./">BrazaHub</a>
+      <h1>Política de Privacidade do BrazaHub</h1>
+      <p class="updated">Atualizada em <time datetime="2026-12-08">8 de dezembro de 2026</time></p>
+      <p>Esta política explica como o BrazaHub trata os dados de quem consulta o catálogo e de quem cria uma conta profissional.</p>
+      <p><a href="#excluir-conta">Como solicitar a exclusão da sua conta</a></p>
+    </header>
+
+    <section>
+      <h2>Quem é responsável pelos dados</h2>
+      <p>Renara Dantas é responsável pelo tratamento dos dados pessoais no BrazaHub. Para dúvidas sobre privacidade ou pedidos sobre seus dados, escreva para <a href="mailto:rehh.dev@gmail.com">rehh.dev@gmail.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>Quais dados usamos e para quê</h2>
+      <ul>
+        <li><strong>Conta profissional.</strong> Usamos e-mail, senha e identificador de conta para criar e autenticar a conta. Registramos também a versão do aviso de privacidade apresentada e a data do cadastro.</li>
+        <li><strong>Perfil e anúncio.</strong> O cadastro solicita nome, e-mail, telefone, senha, endereço e categoria. Você pode acrescentar nome comercial, descrição, site, redes sociais, logo e fotos. Usamos esses dados para fornecer o perfil e publicar as informações descritas abaixo.</li>
+        <li><strong>Visitas ao catálogo.</strong> Você pode consultar o catálogo sem criar conta. Ao abrir perfis públicos, o app usa um identificador aleatório guardado na instalação para contar uma visita por perfil. O banco guarda um hash do identificador por perfil. Para limitar abusos, o serviço pode usar uma chave temporária derivada de informações da conexão. O contador não grava o endereço IP em texto aberto.</li>
+        <li><strong>Operação e segurança.</strong> Usamos dados de sessão e registros técnicos para manter o serviço, proteger contas e investigar erros e abusos.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Localização e Google Maps</h2>
+      <p>Se você usar a opção de preencher o endereço pela localização, o app solicita permissão e usa a posição do aparelho para buscar o endereço. Você também pode preencher o endereço manualmente e pode retirar a permissão nas configurações do celular. O cadastro envia ao Supabase os campos de endereço preenchidos. As coordenadas não são incluídas nesse envio.</p>
+      <p>Se você tocar na localização de um anúncio, o app abre o Google Maps com a cidade ou o endereço público mostrado no perfil.</p>
+    </section>
+
+    <section>
+      <h2>O que fica visível no catálogo</h2>
+      <p>Quando a conta é ativada, o anúncio passa a ficar disponível para visitantes. O catálogo pode mostrar nome comercial ou nome do profissional, categoria, cidade, descrição, logo e as fotos adicionadas à galeria pública. O catálogo também disponibiliza o prefixo do código postal para ajudar na busca por região.</p>
+      <p>Telefone e e-mail são públicos por padrão e podem ser ocultados em <strong>Editar perfil</strong>. O endereço completo fica privado por padrão e pode ser publicado pelo profissional. O site e as redes sociais informados no cadastro ficam na área privada. Fotos antigas armazenadas como privadas conservam essa visibilidade.</p>
+    </section>
+
+    <section>
+      <h2>Bases legais</h2>
+      <p>Nos termos do UK GDPR, usamos os dados necessários à conta e ao perfil para prestar o serviço solicitado (artigo 6(1)(b)). Para medir as visitas de forma agregada, proteger contas e investigar falhas ou abusos, usamos o interesse legítimo em operar e proteger o catálogo (artigo 6(1)(f)). A localização opcional usa seu consentimento (artigo 6(1)(a)). Quando necessário para cumprir uma obrigação legal, aplica-se o artigo 6(1)(c).</p>
+      <p>O BrazaHub não usa decisões tomadas apenas por meios automatizados com efeitos jurídicos ou impacto semelhante.</p>
+    </section>
+
+    <section>
+      <h2>Quem recebe os dados e como os protegemos</h2>
+      <p>O Supabase presta os serviços de autenticação, banco de dados e armazenamento de imagens. A comunicação com o Supabase usa HTTPS. A autenticação e as regras de acesso no banco e no armazenamento separam os dados do cadastro das informações autorizadas para o catálogo.</p>
+      <p>Visitantes podem acessar as informações públicas do anúncio. A responsável pelo BrazaHub pode acessar os dados necessários para operar o serviço e atender pedidos. Dados podem ser fornecidos a autoridades quando a lei exigir.</p>
+      <p>A região principal do projeto no Supabase fica na Irlanda. O Supabase e seus fornecedores podem processar dados em outros países, incluindo os Estados Unidos. Quando aplicável, as transferências restritas são cobertas pelas salvaguardas previstas no aditivo de tratamento do Supabase. Você pode pedir informações sobre as salvaguardas pelo e-mail de privacidade. <a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Aditivo de tratamento de dados do Supabase</a></p>
+    </section>
+
+    <section>
+      <h2>Por quanto tempo guardamos os dados</h2>
+      <p>Guardamos os dados de conta e perfil enquanto forem necessários para disponibilizar a conta. Após o encerramento, podemos manter dados limitados para resolver pedidos ou incidentes pendentes, cumprir obrigações legais ou tratar disputas. Cópias de segurança seguem o ciclo de retenção do serviço de hospedagem.</p>
+      <p>Registros de controle de abusos são temporários. Os registros técnicos e de visita são usados pelo tempo necessário para manter a segurança do serviço ou a contagem de visitas do anúncio. Você pode pedir mais informações sobre retenção pelo e-mail de privacidade.</p>
+    </section>
+
+    <section class="deletion" id="excluir-conta">
+      <h2>Solicitar exclusão da conta e dos dados</h2>
+      <p>Para solicitar a exclusão da sua conta profissional do BrazaHub, escreva para <a href="mailto:rehh.dev@gmail.com?subject=Excluir%20conta%20BrazaHub">rehh.dev@gmail.com</a> com o assunto <strong>Excluir conta BrazaHub</strong>. Envie o pedido pelo e-mail cadastrado ou informe qual e-mail está vinculado à conta. Nunca envie a senha.</p>
+      <p>Podemos pedir confirmação de que a conta é sua antes de executar a exclusão. O pedido inclui a conta, o perfil, o anúncio e suas imagens. As exceções à exclusão estão descritas na seção de retenção acima.</p>
+    </section>
+
+    <section>
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir acesso, correção, exclusão, limitação de uso e portabilidade dos seus dados, de acordo com as condições aplicáveis. Também pode se opor ao tratamento baseado em interesse legítimo e retirar seu consentimento para a localização opcional. A retirada do consentimento não afeta o tratamento anterior.</p>
+      <p>Use <a href="mailto:rehh.dev@gmail.com">rehh.dev@gmail.com</a> para exercer seus direitos. Você também pode <a href="https://ico.org.uk/make-a-complaint/">apresentar uma reclamação ao Information Commissioner’s Office (ICO)</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
